@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geminja Shop</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:tahoma;
+    color:white;
+    background:linear-gradient(135deg,#ff0000,#ffd700,#0066ff,#ff0000);
+    background-size:400% 400%;
+    animation:rgb 8s infinite;
+}
+
+@keyframes rgb{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Header */
+h1{
+    text-align:center;
+    font-size:45px;
+    color:gold;
+    text-shadow:0 0 15px red,0 0 25px blue;
+    margin-top:20px;
+}
+
+.subtitle{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:18px;
+}
+
+/* Container */
+.container{
+    max-width:450px;
+    margin:auto;
+    padding:15px;
+}
+
+/* Cards */
+.item{
+    background:rgba(0,0,0,0.6);
+    border:2px solid gold;
+    border-radius:15px;
+    padding:15px;
+    margin-top:15px;
+    box-shadow:0 0 20px rgba(255,215,0,0.4);
+    transition:0.3s;
+}
+
+.item:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px gold;
+}
+
+.item h3{
+    margin:0;
+    color:#ffd700;
+}
+
+.price{
+    margin-top:8px;
+}
+
+/* Telegram */
+.telegram{
+    margin-top:30px;
+    background:rgba(0,0,0,0.6);
+    padding:15px;
+    border-radius:15px;
+    border:2px solid #00ffd5;
+}
+
+button{
+    width:100%;
+    margin-top:8px;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#0088cc;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Geminja</h1>
+<div class="subtitle">🔥 فروشگاه جم فری فایر 🔥</div>
+
+<div class="container">
+
+<div class="item" onclick="go('16+100')" style="cursor:pointer;">
+<h3>16 + 100 جم</h3>
+<div class="price">رایگان (تاسوعا و عاشورا)</div>
+</div>
+
+<div class="item" onclick="go('20+200')" style="cursor:pointer;">
+<h3>20 + 200 جم</h3>
+<div class="price">37,700 تومان</div>
+</div>
+
+<div class="item" onclick="go('35+350')" style="cursor:pointer;">
+<h3>35 + 350 جم</h3>
+<div class="price">67,570 تومان</div>
+</div>
+
+<div class="item" onclick="go('46+460')" style="cursor:pointer;">
+<h3>46 + 460 جم</h3>
+<div class="price">97,870 تومان</div>
+</div>
+
+<div class="telegram">
+
+<h3>آیدی‌های تلگرام</h3>
+
+<p dir="ltr">@Geminja_1</p>
+<button onclick="copy('@Geminja_1')">کپی</button>
+
+<p dir="ltr">@Geminja_2</p>
+<button onclick="copy('@Geminja_2')">کپی</button>
+
+</div>
+
+</div>
+
+<script>
+
+function go(pack){
+    window.location.href = "account.html?pack=" + pack;
+}
+
+function copy(text){
+    navigator.clipboard.writeText(text);
+    alert("کپی شد!");
+}
+
+</script>
+
+</body>
+</html>

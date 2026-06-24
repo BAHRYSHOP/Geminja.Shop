@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Geminja - ثبت نام</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+
+    margin:0;
+    padding:0;
+
+    font-family:tahoma;
+
+    background:linear-gradient(
+        135deg,
+        #ff0000,
+        #ffd700,
+        #0066ff,
+        #ff0000
+    );
+
+    background-size:400% 400%;
+
+    animation:rgbMove 10s infinite;
+
+    color:white;
+
+}
+
+@keyframes rgbMove{
+
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+
+}
+
+.box{
+
+    width:90%;
+    max-width:420px;
+
+    margin:60px auto;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    background:rgba(0,0,0,.55);
+
+    border:3px solid gold;
+
+    box-shadow:
+    0 0 15px gold,
+    0 0 25px red,
+    0 0 35px blue;
+
+}
+
+h1{
+
+    text-align:center;
+
+    color:gold;
+
+    font-size:42px;
+
+    margin-top:0;
+
+    text-shadow:
+    0 0 10px gold,
+    0 0 20px red,
+    0 0 30px blue;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+label{
+
+    display:block;
+
+    margin-top:15px;
+
+    margin-bottom:8px;
+
+}
+
+.phoneRow{
+
+    display:flex;
+
+    direction:ltr;
+
+}
+
+.country{
+
+    width:70px;
+
+    background:#222;
+
+    color:#ffd700;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:10px 0 0 10px;
+
+}
+
+.phoneInput{
+
+    flex:1;
+
+    border-radius:0 10px 10px 0 !important;
+
+}
+
+input{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    outline:none;
+
+    font-size:16px;
+
+    border-radius:10px;
+
+}
+
+button{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:gold;
+
+    color:black;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    transform:scale(1.02);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Geminja</h1>
+
+<div class="subtitle">
+
+ثبت نام در فروشگاه
+
+</div>
+
+<label>
+
+شماره موبایل
+
+</label>
+
+<div class="phoneRow">
+
+<div class="country">
+
++98
+
+</div>
+
+<input
+class="phoneInput"
+id="phone"
+type="tel"
+maxlength="10"
+placeholder="9123456789">
+
+</div>
+
+<label>
+
+رمز
+
+</label>
+
+<input
+id="password"
+type="password"
+placeholder="حداقل 4 کاراکتر">
+
+<button onclick="registerUser()">
+
+ثبت نام و ورود به فروشگاه
+
+</button>
+
+</div>
+
+<script>
+
+function registerUser(){
+
+    let phone=document.getElementById("phone").value.trim();
+
+    let password=document.getElementById("password").value.trim();
+
+    if(phone===""){
+
+        alert("شماره موبایل را وارد کنید.");
+
+        return;
+
+    }
+
+    if(!/^[0-9]{10}$/.test(phone)){
+
+        alert("شماره موبایل باید 10 رقم و بدون +98 باشد.");
+
+        return;
+
+    }
+
+    if(password.length<4){
+
+        alert("رمز باید حداقل 4 کاراکتر باشد.");
+
+        return;
+
+    }
+
+    localStorage.setItem("phone","+98"+phone);
+
+    window.location.href="shop.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geminja - Order</title>
+
+<style>
+body{
+    margin:0;
+    font-family:tahoma;
+    color:white;
+    background:linear-gradient(135deg,#ff0000,#ffd700,#0066ff,#ff0000);
+    background-size:400% 400%;
+    animation:rgbMove 8s infinite;
+}
+
+@keyframes rgbMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.box{
+    width:90%;
+    max-width:420px;
+    margin:30px auto;
+    background:rgba(0,0,0,.6);
+    border:3px solid gold;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 0 20px gold;
+}
+
+h1{
+    text-align:center;
+    color:gold;
+    text-shadow:0 0 10px red;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    margin-top:5px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:gold;
+    color:black;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Geminja Order</h1>
+
+<p id="packInfo" style="text-align:center;color:#00ffd5;font-weight:bold;"></p>
+
+<label>نام کاربری:</label>
+<input type="text" id="username">
+
+<label>UID:</label>
+<input type="text" id="uid">
+
+<label>جیمیل:</label>
+<input type="email" id="gmail">
+
+<label>شماره تلفن:</label>
+<input type="tel" id="phone">
+
+<button onclick="sendOrder()">
+ارسال سفارش به واتساپ
+</button>
+
+</div>
+
+<script>
+
+// گرفتن پکیج از URL
+let params = new URLSearchParams(window.location.search);
+let pack = params.get("pack");
+
+// نمایش پکیج انتخاب شده
+document.getElementById("packInfo").innerText =
+pack ? ("پکیج انتخابی: " + pack) : "هیچ پکیجی انتخاب نشده";
+
+function sendOrder(){
+
+    const username=document.getElementById("username").value;
+    const uid=document.getElementById("uid").value;
+    const gmail=document.getElementById("gmail").value;
+    const phone=document.getElementById("phone").value;
+
+    const message =
+`🛒 سفارش جدید Geminja
+
+📦 پکیج: ${pack}
+👤 نام کاربری: ${username}
+🆔 UID: ${uid}
+📧 جیمیل: ${gmail}
+📞 شماره تماس: ${phone}`;
+
+    const url =
+    "https://wa.me/989231642306?text=" +
+    encodeURIComponent(message);
+
+    window.location.href = url;
+}
+</script>
+
+</body>
+</html>
